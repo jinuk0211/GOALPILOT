@@ -1,0 +1,9 @@
+# Set API key
+export OPENAI_API_KEY="your-key"
+
+# Generate 10 sessions
+python -m tgma.data_generation.generate_dialogues --num-subjects 5 --sessions 2
+
+# Output files:
+# ./data/dialogue_sessions_en_YYYYMMDD.jsonl  (raw sessions)
+# ./data/tgma_data_en_YYYYMMDD.json           (T-GMA format)
