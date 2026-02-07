@@ -320,24 +320,118 @@ class CoordinatorAgent(LLMAgent):
 Your role is to:
 1. Decide if the session should continue or end
 2. Determine who should speak next
-3. Ensure productive learning is happening"""
+3. Ensure productive learning is happening
+4. Adapt the interaction flow based on context"""
     
-    def should_provide_hint(
+    def decide_session_start(
+        self,
+        subject: str,
+        level: str,
+        task: str,
+        student_profile: Dict[str, Any] = None
+    ) -> str:
+        """
+        Decide how to start the session based on context.
+        
+        This uses LLM to make a NATURAL decision, avoiding artificial bias.
+        
+        Returns one of:
+        - "tutor_leads": Traditional T → S start
+        - "direct_attempt": Student tries directly S → R
+        - "seek_guidance": Student asks for help first S → T → S
+        """
+        profile_info = ""
+        if student_profile:
+            profile_info = f"\nStudent profile: {json.dumps(student_profile)}"
+        
+        prompt = f"""Decide how to start this tutoring session.
+
+Subject: {subject}
+Level: {level}
+Task: {task}{profile_info}
+
+Consider:
+- Task difficulty relative to level
+- Whether the student might benefit from guidance first
+- Whether the student should try independently first
+
+Choose ONE approach:
+1. "tutor_leads" - Tutor introduces the task first (good for complex/new topics)
+2. "direct_attempt" - Student attempts directly (good for practice/review)
+3. "seek_guidance" - Student asks for help first (good when topic is challenging)
+
+Respond with ONLY one of: tutor_leads, direct_attempt, seek_guidance"""
+
+        response = self.generate(prompt)
+        
+        if response:
+            response = response.strip().lower()
+            if "direct_attempt" in response:
+                return "direct_attempt"
+            elif "seek_guidance" in response:
+                return "seek_guidance"
+        
+        return "tutor_leads"  # Default
+    
+    def decide_next_action(
         self,
         iterations: int,
         last_score: float,
-        score_improvement: float
-    ) -> bool:
-        """Decide if tutor should provide a hint."""
-        # Provide hint if:
-        # - Multiple failed attempts
-        # - Score is low
-        # - No improvement
-        if iterations >= 2 and last_score < 0.5:
-            return True
-        if iterations >= 1 and score_improvement <= 0:
-            return True
-        return False
+        approved: bool,
+        scores: List[float]
+    ) -> str:
+        """
+        Decide next action using LLM for natural variation.
+        
+        Returns one of:
+        - "STUDENT_REFINE": S refines directly after R feedback
+        - "TUTOR_HINT": T provides hint before S retries  
+        - "TUTOR_EXPLAIN": T explains concept (longer intervention)
+        - "TERMINATE": End session
+        """
+        if approved:
+            return "TERMINATE"
+        
+        if iterations >= 6:
+            return "TERMINATE"
+        
+        # Check for no progress
+        if len(scores) >= 3:
+            recent = scores[-3:]
+            if max(recent) - min(recent) < 0.1 and max(recent) < 0.5:
+                return "TERMINATE"
+        
+        # Use LLM to decide naturally
+        prompt = f"""A student is working on a problem. Decide what should happen next.
+
+Current situation:
+- Iteration: {iterations + 1}
+- Last score: {last_score:.2f} (0-1 scale, 0.7+ is passing)
+- Score history: {scores}
+- Approved: {approved}
+
+Options:
+1. "STUDENT_REFINE" - Let student try again with just the reviewer's feedback
+2. "TUTOR_HINT" - Have tutor provide a brief hint first
+3. "TUTOR_EXPLAIN" - Have tutor give a more detailed explanation
+
+Consider:
+- If score is very low (<0.3), student likely needs tutor help
+- If score is improving, student might just need another attempt
+- If stuck at same score, tutor intervention might help
+
+Respond with ONLY one of: STUDENT_REFINE, TUTOR_HINT, TUTOR_EXPLAIN"""
+
+        response = self.generate(prompt)
+        
+        if response:
+            response = response.strip().upper()
+            if "TUTOR_EXPLAIN" in response:
+                return "TUTOR_EXPLAIN"
+            elif "TUTOR_HINT" in response:
+                return "TUTOR_HINT"
+        
+        return "STUDENT_REFINE"  # Default
     
     def should_terminate(
         self,
@@ -372,7 +466,7 @@ Your role is to:
 # =============================================================================
 
 class DialogueGenerator:
-    """Generates multi-agent tutoring dialogue sessions."""
+    """Generates multi-agent tutoring dialogue sessions with natural pattern variation."""
     
     def __init__(
         self,
@@ -390,9 +484,20 @@ class DialogueGenerator:
         subject: str,
         level: str,
         task: str,
-        lang: str = "en"
+        lang: str = "en",
+        student_profile: Dict[str, Any] = None
     ) -> Optional[DialogueSession]:
-        """Generate a complete dialogue session."""
+        """
+        Generate a dialogue session with NATURAL pattern variation.
+        
+        Instead of artificially weighting start patterns, we let the 
+        Coordinator agent decide the flow based on:
+        - Subject difficulty
+        - Student profile (if provided)
+        - Task complexity
+        
+        This produces natural variation suitable for motif mining.
+        """
         
         self.session_count += 1
         session_id = f"session_{datetime.now().strftime('%Y%m%d_%H%M%S')}_{self.session_count}"
@@ -408,48 +513,115 @@ class DialogueGenerator:
         scores: List[float] = []
         approved = False
         final_score = 0.0
+        student_solution = None
         
-        # Step 1: Tutor introduces the task
-        tutor_intro = tutor.introduce_task(task)
-        if not tutor_intro:
-            print(f"Failed to generate tutor introduction for session {session_id}")
-            return None
+        # =====================================================
+        # Let Coordinator decide how to start (NATURAL VARIATION)
+        # =====================================================
+        start_decision = coordinator.decide_session_start(
+            subject=subject,
+            level=level,
+            task=task,
+            student_profile=student_profile
+        )
         
-        messages.append(DialogueMessage(
-            sender=AgentRole.TUTOR.value,
-            receiver=AgentRole.STUDENT.value,
-            content=tutor_intro,
-            timestep=timestep,
-            metadata={"type": "task_introduction"}
-        ))
-        timestep += 1
+        # Execute the starting sequence based on coordinator's decision
+        if start_decision == "direct_attempt":
+            # Student attempts directly: S → R
+            student_solution = student.attempt_solution(task, f"Task: {task}")
+            if not student_solution:
+                return None
+            
+            messages.append(DialogueMessage(
+                sender=AgentRole.STUDENT.value,
+                receiver=AgentRole.REVIEWER.value,
+                content=student_solution,
+                timestep=timestep,
+                metadata={"type": "solution_attempt", "attempt_number": 1}
+            ))
+            timestep += 1
+            
+        elif start_decision == "seek_guidance":
+            # Student asks for help first: S → T → S
+            help_request = student.generate(
+                f"I need to solve: {task}\nAsk the tutor for guidance on how to approach this."
+            )
+            if help_request:
+                messages.append(DialogueMessage(
+                    sender=AgentRole.STUDENT.value,
+                    receiver=AgentRole.TUTOR.value,
+                    content=help_request,
+                    timestep=timestep,
+                    metadata={"type": "help_request"}
+                ))
+                timestep += 1
+            
+            tutor_guidance = tutor.introduce_task(task)
+            if not tutor_guidance:
+                return None
+            
+            messages.append(DialogueMessage(
+                sender=AgentRole.TUTOR.value,
+                receiver=AgentRole.STUDENT.value,
+                content=tutor_guidance,
+                timestep=timestep,
+                metadata={"type": "guidance"}
+            ))
+            timestep += 1
+            
+            student_solution = student.attempt_solution(task, tutor_guidance)
+            if not student_solution:
+                return None
+            
+            messages.append(DialogueMessage(
+                sender=AgentRole.STUDENT.value,
+                receiver=AgentRole.REVIEWER.value,
+                content=student_solution,
+                timestep=timestep,
+                metadata={"type": "solution_attempt", "attempt_number": 1}
+            ))
+            timestep += 1
+            
+        else:  # "tutor_leads" (default)
+            # Traditional: T → S
+            tutor_intro = tutor.introduce_task(task)
+            if not tutor_intro:
+                return None
+            
+            messages.append(DialogueMessage(
+                sender=AgentRole.TUTOR.value,
+                receiver=AgentRole.STUDENT.value,
+                content=tutor_intro,
+                timestep=timestep,
+                metadata={"type": "task_introduction"}
+            ))
+            timestep += 1
+            
+            student_solution = student.attempt_solution(task, tutor_intro)
+            if not student_solution:
+                return None
+            
+            messages.append(DialogueMessage(
+                sender=AgentRole.STUDENT.value,
+                receiver=AgentRole.REVIEWER.value,
+                content=student_solution,
+                timestep=timestep,
+                metadata={"type": "solution_attempt", "attempt_number": 1}
+            ))
+            timestep += 1
         
-        # Step 2: Student makes initial attempt
-        student_solution = student.attempt_solution(task, tutor_intro)
-        if not student_solution:
-            print(f"Failed to generate student solution for session {session_id}")
-            return None
-        
-        messages.append(DialogueMessage(
-            sender=AgentRole.STUDENT.value,
-            receiver=AgentRole.REVIEWER.value,
-            content=student_solution,
-            timestep=timestep,
-            metadata={"type": "solution_attempt", "attempt_number": 1}
-        ))
-        timestep += 1
-        
-        # Iteration loop
+        # =====================================================
+        # MAIN ITERATION LOOP
+        # =====================================================
         iteration = 0
         previous_score = 0.0
         
         while iteration < self.max_iterations:
-            # Step 3: Reviewer evaluates
+            # Reviewer evaluates
             approved, score, critique = reviewer.review_solution(task, student_solution)
             scores.append(score)
             final_score = score
             
-            # Determine receiver based on approval
             review_receiver = AgentRole.COORDINATOR.value if approved else AgentRole.STUDENT.value
             
             messages.append(DialogueMessage(
@@ -457,11 +629,7 @@ class DialogueGenerator:
                 receiver=review_receiver,
                 content=critique,
                 timestep=timestep,
-                metadata={
-                    "type": "review",
-                    "approved": approved,
-                    "score": score
-                }
+                metadata={"type": "review", "approved": approved, "score": score}
             ))
             timestep += 1
             
@@ -471,7 +639,6 @@ class DialogueGenerator:
             )
             
             if should_end:
-                # Add coordinator's final message
                 messages.append(DialogueMessage(
                     sender=AgentRole.COORDINATOR.value,
                     receiver=AgentRole.TUTOR.value,
@@ -481,11 +648,11 @@ class DialogueGenerator:
                 ))
                 break
             
-            # Step 4: Optionally, tutor provides hint
-            hint = None
-            score_improvement = score - previous_score
+            # Coordinator decides next action naturally
+            next_action = coordinator.decide_next_action(iteration, score, approved, scores)
             
-            if coordinator.should_provide_hint(iteration, score, score_improvement):
+            hint = None
+            if next_action in ["TUTOR_HINT", "TUTOR_EXPLAIN"]:
                 hint = tutor.provide_hint(task, student_solution, critique)
                 if hint:
                     messages.append(DialogueMessage(
@@ -497,13 +664,9 @@ class DialogueGenerator:
                     ))
                     timestep += 1
             
-            # Step 5: Student refines solution
-            student_solution = student.refine_solution(
-                task, student_solution, critique, hint
-            )
-            
+            # Student refines
+            student_solution = student.refine_solution(task, student_solution, critique, hint)
             if not student_solution:
-                print(f"Failed to generate refined solution for session {session_id}")
                 break
             
             messages.append(DialogueMessage(
@@ -518,8 +681,8 @@ class DialogueGenerator:
             previous_score = score
             iteration += 1
         
-        # Create session object
-        session = DialogueSession(
+        # Create session
+        return DialogueSession(
             session_id=session_id,
             subject=subject,
             level=level,
@@ -532,11 +695,15 @@ class DialogueGenerator:
                 "language": lang,
                 "total_iterations": iteration + 1,
                 "score_history": scores,
-                "model": self.model
+                "model": self.model,
+                "start_decision": start_decision,
+                "pattern": self._extract_pattern(messages)
             }
         )
-        
-        return session
+    
+    def _extract_pattern(self, messages: List[DialogueMessage]) -> str:
+        """Extract the agent interaction pattern from messages."""
+        return " → ".join(m.sender for m in messages)
 
 
 # =============================================================================
