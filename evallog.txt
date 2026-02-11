@@ -1,0 +1,443 @@
+── Per-Scenario Breakdown ──
+  Deep Socratic Follow-Up Questions
+    Count: 1 | LLM Avg: 7.00 | Orig Avg: 7.80
+  Environmental Analysis Report Writing
+    Count: 1 | LLM Avg: 6.00 | Orig Avg: 4.50
+  Error Cause Classification and Diagnostic Summary
+    Count: 1 | LLM Avg: 3.00 | Orig Avg: 8.60
+  Error Stage and Misconception Type Identification
+    Count: 1 | LLM Avg: 6.00 | Orig Avg: 8.20
+  Essay Error Analysis and Evidence-Based Explanation
+    Count: 1 | LLM Avg: 5.00 | Orig Avg: 7.70
+  Exploratory Questions and Hypothetical Responses
+    Count: 1 | LLM Avg: 8.00 | Orig Avg: 8.40
+  Gagne Type Classification
+  Item Scoring with Achievement Level Determination
+    Count: 1 | LLM Avg: 5.00 | Orig Avg: 6.30
+  Needs Analysis Report Writing
+    Count: 2 | LLM Avg: 5.50 | Orig Avg: 9.70
+  Non-Text Modality Prompt Writing
+    Count: 1 | LLM Avg: 6.00 | Orig Avg: 7.30
+  Programming Code Learning Material Generation
+    Count: 1 | LLM Avg: 6.00 | Orig Avg: 7.10
+  Statistical Analysis Automation
+    Count: 1 | LLM Avg: 5.00 | Orig Avg: 6.40
+  Subordinate Skill Hierarchy Analysis
+    Count: 1 | LLM Avg: 7.00 | Orig Avg: 7.40
+  Task Analysis-Based Assessment Item Development
+    Count: 1 | LLM Avg: 3.00 | Orig Avg: 9.20
+
+
+
+======================================================================
+STAGE 1: RESPONSE GENERATION
+======================================================================
+  Model: gpt-4o
+  Questions: 15
+  Output: generated_responses.jsonl
+
+  [1/15] Generating | item_id=74286 | Discovery Learning / Exploratory Questions and Hypothetical Responses
+    ✓ | Preview: As a young artist in a kindergarten art class, I would choose to create a piece of art that expresse...
+  [2/15] Generating | item_id=32930 | Multimodal Learning Material Generation / Non-Text Modality Prompt Writing
+    ✓ | Preview: ### Prompt-Writing Plan for Kindergarten Arts Program  In designing multimodal learning materials fo...
+  [3/15] Generating | item_id=30634 | Text Learning Material Generation / Programming Code Learning Material Generation
+    ✓ | Preview: ### Classroom Scenario and Activity Plan  **Objective:** To help kindergarten children create a shar...
+  [4/15] Generating | item_id=12266 | Needs Analysis / Needs Analysis Report Writing
+    ✓ | Preview: ### Needs Analysis Report: Kindergarten Arts Program  #### Introduction  In conducting a needs analy...
+  [5/15] Generating | item_id=3082 | Task Analysis / Gagne Type Classification
+    ✓ | Preview: To design a kindergarten arts lesson aimed at fostering positive attitudes toward collaborative art-...
+  [6/15] Generating | item_id=5365 | Task Analysis / Subordinate Skill Hierarchy Analysis
+    ✓ | Preview: In designing a task analysis for the kindergarten arts activity 'Create a personal collage that expr...
+  [7/15] Generating | item_id=62777 | Inquiry-based Thinking / Deep Socratic Follow-Up Questions
+    ✓ | Preview: One art project that many kindergartners enjoy is creating a collage using various materials like co...
+  [8/15] Generating | item_id=85893 | Formative Assessment / Error Stage and Misconception Type Identification
+    ✓ | Preview: In evaluating the kindergartner's art reflection, we can identify several key aspects of their under...
+  [9/15] Generating | item_id=12261 | Needs Analysis / Needs Analysis Report Writing
+    ✓ | Preview: ### Needs Analysis Report for Kindergarten Arts Program  #### Introduction The goal of this needs an...
+  [10/15] Generating | item_id=81306 | Diagnostic Assessment / Error Cause Classification and Diagnostic Summary
+    ✓ | Preview: Based on the learner's written and selected responses, several affective causes can be identified th...
+  [11/15] Generating | item_id=120494 | Educational Experiment Design / Statistical Analysis Automation
+    ✓ | Preview: ### Automating Decision-Making in a Kindergarten Arts Study  Designing an automated statistical-anal...
+  [12/15] Generating | item_id=99674 | Summative Assessment / Item Scoring with Achievement Level Determination
+    ✓ | Preview: To evaluate the kindergarten student's art project portfolio, we will analyze each piece of work— th...
+  [13/15] Generating | item_id=14557 | Environmental Analysis / Environmental Analysis Report Writing
+    ✓ | Preview: When preparing an environmental analysis report for a kindergarten arts program, it is crucial for a...
+  [14/15] Generating | item_id=108853 | Personalized Explanation / Essay Error Analysis and Evidence-Based Explanation
+    ✓ | Preview: ### Sentence 1 Analysis  **Sentence**: "I paint me with red hair because teacher says it's pretty." ...
+  [15/15] Generating | item_id=19154 | Curriculum Design / Task Analysis-Based Assessment Item Development
+    ✓ | Preview: ### Assessment Prompt Design  **Prompt:**  "During our group art-time today, imagine that your team ...
+  → Saved 15 records to generated_responses.jsonl
+
+  Generation complete: 15/15 succeeded
+
+
+Loading rubrics from: rubrics_translated.json
+  Loaded 87 rubric categories
+  ✓ All scenarios have matching rubrics
+
+======================================================================
+STAGE 2: RUBRIC-BASED EVALUATION
+======================================================================
+  Model: gpt-4o-mini
+  Responses: 15
+  Rubrics: 87 categories
+  Output: evaluation_results.jsonl
+
+  [1/15] Evaluating | item_id=74286 | rubric='Exploratory Questions and Hypothetical Responses'
+    ✓ Score: 7/10 | Band: 7-8
+  [2/15] Evaluating | item_id=32930 | rubric='Non-Text Modality Prompt Writing'
+    ✓ Score: 7/10 | Band: 7-8
+  [3/15] Evaluating | item_id=30634 | rubric='Programming Code Learning Material Generation'
+    ✓ Score: 7/10 | Band: 7-8
+  [4/15] Evaluating | item_id=12266 | rubric='Needs Analysis Report Writing'
+    ✓ Score: 8/10 | Band: 7-8
+  [5/15] Evaluating | item_id=3082 | rubric='Gagne Type Classification'
+    ✓ Score: 7/10 | Band: 7-8
+  [6/15] Evaluating | item_id=5365 | rubric='Subordinate Skill Hierarchy Analysis'
+    ✓ Score: 9/10 | Band: 9-10
+  [7/15] Evaluating | item_id=62777 | rubric='Deep Socratic Follow-Up Questions'
+    ✓ Score: 9/10 | Band: 9-10
+  [8/15] Evaluating | item_id=85893 | rubric='Error Stage and Misconception Type Identification'
+    ✓ Score: 8/10 | Band: 7-8
+  [9/15] Evaluating | item_id=12261 | rubric='Needs Analysis Report Writing'
+    ✓ Score: 7/10 | Band: 7-8
+  [10/15] Evaluating | item_id=81306 | rubric='Error Cause Classification and Diagnostic Summary'
+    ✓ Score: 8/10 | Band: 7-8
+  [11/15] Evaluating | item_id=120494 | rubric='Statistical Analysis Automation'
+    ✓ Score: 7/10 | Band: 7-8
+  [12/15] Evaluating | item_id=99674 | rubric='Item Scoring with Achievement Level Determination'
+    ✓ Score: 7/10 | Band: 7-8
+  [13/15] Evaluating | item_id=14557 | rubric='Environmental Analysis Report Writing'
+    ✓ Score: 7/10 | Band: 7-8
+  [14/15] Evaluating | item_id=108853 | rubric='Essay Error Analysis and Evidence-Based Explanation'
+    ✓ Score: 9/10 | Band: 9-10
+  [15/15] Evaluating | item_id=19154 | rubric='Task Analysis-Based Assessment Item Development'
+    ✓ Score: 8/10 | Band: 7-8
+  → Saved 15 records to evaluation_results.jsonl
+
+  Evaluation complete: 15/15 scored
+
+  ── Summary Statistics ──
+  Mean Score : 7.67
+  Min Score  : 7
+  Max Score  : 9
+
+  ── Band Distribution ──
+       7-8: 12 ████████████
+      9-10:  3 ███
+
+  ── Per-Scenario Average Scores ──
+  Deep Socratic Follow-Up Questions
+    Count: 1 | Avg: 9.00 | Scores: [9]
+  Environmental Analysis Report Writing
+    Count: 1 | Avg: 7.00 | Scores: [7]
+  Error Cause Classification and Diagnostic Summary
+    Count: 1 | Avg: 8.00 | Scores: [8]
+  Error Stage and Misconception Type Identification
+    Count: 1 | Avg: 8.00 | Scores: [8]
+  Essay Error Analysis and Evidence-Based Explanation
+    Count: 1 | Avg: 9.00 | Scores: [9]
+  Exploratory Questions and Hypothetical Responses
+    Count: 1 | Avg: 7.00 | Scores: [7]
+  Gagne Type Classification
+    Count: 1 | Avg: 7.00 | Scores: [7]
+  Item Scoring with Achievement Level Determination
+    Count: 1 | Avg: 7.00 | Scores: [7]
+  Needs Analysis Report Writing
+    Count: 2 | Avg: 7.50 | Scores: [8, 7]
+  Non-Text Modality Prompt Writing
+    Count: 1 | Avg: 7.00 | Scores: [7]
+  Programming Code Learning Material Generation
+    Count: 1 | Avg: 7.00 | Scores: [7]
+  Statistical Analysis Automation
+    Count: 1 | Avg: 7.00 | Scores: [7]
+  Subordinate Skill Hierarchy Analysis
+    Count: 1 | Avg: 9.00 | Scores: [9]
+  Task Analysis-Based Assessment Item Development
+    Count: 1 | Avg: 8.00 | Scores: [8]
+
+══════════════════════════════════════════════════════════════════════
+  Pipeline finished at: 2026-02-12 00:40:15
+══════════════════════════════════════════════════════════════════════
+
+PS D:\eduagent\openlearnlm_final> 
+
+
+
+
+Report generated: agent_eval_results.json
+PS D:\education\eduagent> python generate_direct_inference.py en
+--- Processing Entry 1: Chinese (Elementary School) ---
+Evaluating content quality...
+Success! Entry 1 saved. Score: 9.25
+--- Processing Entry 2: Chinese (Elementary School) ---
+Evaluating content quality...
+Success! Entry 2 saved. Score: 9
+--- Processing Entry 3: Chinese (Elementary School) ---
+Evaluating content quality...
+Success! Entry 3 saved. Score: 9
+--- Processing Entry 4: Chinese (Elementary School) ---
+Evaluating content quality...
+Success! Entry 4 saved. Score: 9
+--- Processing Entry 5: Chinese (Elementary School) ---
+Evaluating content quality...
+Success! Entry 5 saved. Score: 9
+--- Processing Entry 6: Chinese (Middle School) ---
+Skip: Line 6 is not valid JSON.
+--- Processing Entry 7: Chinese (Middle School) ---
+Evaluating content quality...
+Success! Entry 7 saved. Score: 9.25
+--- Processing Entry 8: Chinese (Middle School) ---
+Evaluating content quality...
+Success! Entry 8 saved. Score: 8.5
+--- Processing Entry 9: Chinese (High School) ---
+Evaluating content quality...
+Success! Entry 9 saved. Score: 8.75
+--- Processing Entry 10: Chinese (High School) ---
+Success! Entry 10 saved. Score: 9.25
+Evaluating content quality...
+Success! Entry 11 saved. Score: 8.75
+--- Processing Entry 12: Chinese (High School) ---
+Evaluating content quality...
+Success! Entry 12 saved. Score: 8.5
+--- Processing Entry 13: Chinese (High School) ---
+Evaluating content quality...
+Success! Entry 13 saved. Score: 8.75
+--- Processing Entry 14: Mathematics (Elementary School) ---
+Evaluating content quality...
+Success! Entry 14 saved. Score: 8.5
+Processing complete. Results in: ./data\en_results_20260212_054731.jsonl
+PS D:\education\eduagent> python evaluate_4agent_claude.py --input diag_with_4agent.json --model gpt-4o-mini
+C:\Python314\python.exe: can't open file 'D:\\education\\eduagent\\evaluate_4agent_claude.py': [Errno 2] No such file or directory
+PS D:\education\eduagent> python evaluate_4agents_claude.py --input diag_with_4agent.json --model gpt-4o-mini
+Loaded 14 entries from diag_with_4agent.json
+
+============================================================
+Evaluating Entry 0
+  Student : Emily Chen
+  Subject : Chinese
+  Pattern : C -> S -> R -> C
+  Scores  : relevance=9, personalization=8, pedagogy=9, completeness=8, overall_average=8.5
+
+============================================================
+Evaluating Entry 1
+  Student : Emily Chen
+  Subject : Chinese
+  Pattern : C -> S -> T -> S -> R -> C
+  Scores  : relevance=9, personalization=8, pedagogy=8, completeness=7, overall_average=8
+
+============================================================
+Evaluating Entry 2
+  Student : Liam Chen
+  Subject : Chinese
+  Pattern : C -> T -> S -> R -> C
+  Scores  : relevance=9, personalization=10, pedagogy=8, completeness=9, overall_average=9
+
+============================================================
+Evaluating Entry 3
+  Student : Unknown
+  Subject : Chinese
+  Pattern : C -> S -> T -> S -> R -> C
+  Scores  : relevance=9, personalization=8, pedagogy=7, completeness=8, overall_average=8.0
+
+============================================================
+Evaluating Entry 4
+  Student : Lily Chen
+  Subject : Chinese
+  Pattern : C -> S -> T -> S -> R -> C
+  Scores  : relevance=9, personalization=9, pedagogy=8, completeness=7, overall_average=8.25
+
+============================================================
+Evaluating Entry 5
+  Student : Alex Chen
+  Subject : Chinese
+  Pattern : C -> S -> T -> S -> R -> C
+  Scores  : relevance=9, personalization=8, pedagogy=8, completeness=9, overall_average=8.5
+
+============================================================
+Evaluating Entry 6
+  Student : Liam Chen
+  Subject : Chinese
+  Pattern : C -> S -> R -> C
+  Scores  : relevance=9, personalization=8, pedagogy=9, completeness=7, overall_average=8.25
+
+============================================================
+Evaluating Entry 7
+  Student : Alex Li
+  Subject : Chinese
+  Pattern : C -> T -> S -> R -> C
+  Scores  : relevance=9, personalization=10, pedagogy=8, completeness=9, overall_average=9
+
+============================================================
+Evaluating Entry 8
+  Student : Unknown
+  Subject : Chinese
+  Pattern : C -> S -> R -> C
+  Scores  : relevance=9, personalization=8, pedagogy=8, completeness=7, overall_average=8
+
+============================================================
+Evaluating Entry 9
+  Student : Alex Chen
+  Subject : Chinese
+  Pattern : C -> T -> S -> R -> C
+  Scores  : relevance=9, personalization=10, pedagogy=8, completeness=9, overall_average=9
+
+============================================================
+Evaluating Entry 10
+  Student : Alex Chen
+  Subject : Chinese
+  Pattern : C -> T -> S -> R -> C
+  Scores  : relevance=9, personalization=10, pedagogy=8, completeness=7, overall_average=8.5
+
+============================================================
+Evaluating Entry 11
+  Student : Unknown
+  Subject : Chinese
+  Pattern : C -> S -> T -> S -> R -> C
+  Scores  : relevance=9, personalization=8, pedagogy=8, completeness=7, overall_average=8.0
+
+============================================================
+Evaluating Entry 12
+  Student : Alex Chen
+  Subject : Chinese
+  Pattern : C -> S -> T -> S -> R -> C
+  Scores  : relevance=9, personalization=10, pedagogy=8, completeness=9, overall_average=9
+
+============================================================
+Evaluating Entry 13
+  Student : Alex Johnson
+  Subject : Mathematics
+  Pattern : C -> T -> S -> R -> C
+
+EVALUATION SUMMARY
+============================================================
+  Avg relevance           : 9.00  (n=14)
+  Avg personalization     : 8.86  (n=14)
+  Avg pedagogy            : 8.07  (n=14)
+  Avg completeness        : 7.86  (n=14)
+  Avg overall_average     : 8.45  (n=14)
+
+Results saved to: evaluation_4agents_results_20260212_065312.jsonl
+Total entries evaluated: 14
+Successful evaluations: 14
+PS D:\education\eduagent> python evaluate_4agent_claude_direct_inference_prompt --input diag_with_4agent.json --output diag_with_4agent_score.json
+>>
+C:\Python314\python.exe: can't open file 'D:\\education\\eduagent\\evaluate_4agent_claude_direct_inference_prompt': [Errno 2] No such file or directory
+PS D:\education\eduagent> python evaluate_4agent_claude_direct_inference_prompt.py --input diag_with_4agent.json --output diag_with_4agent_score.json
+Loaded 14 entries from: diag_with_4agent.json
+Evaluation model: gpt-4o
+Output file: diag_with_4agent_score.json
+
+────────────────────────────────────────────────────────────
+Entry 0  |  Student: Emily Chen  |  Pattern: C -> S -> R -> C
+  relevance        : 9
+  personalization   : 9
+  pedagogy          : 8
+  completeness      : 8
+  overall_average   : 8.5
+────────────────────────────────────────────────────────────
+Entry 1  |  Student: Emily Chen  |  Pattern: C -> S -> T -> S -> R -> C
+  relevance        : 8
+  personalization   : 9
+  pedagogy          : 7
+  completeness      : 6
+  overall_average   : 7.5
+────────────────────────────────────────────────────────────
+Entry 2  |  Student: Liam Chen  |  Pattern: C -> T -> S -> R -> C
+  relevance        : 9
+  personalization   : 9
+  pedagogy          : 8
+  completeness      : 8
+  overall_average   : 8.5
+────────────────────────────────────────────────────────────
+Entry 3  |  Student: Unknown  |  Pattern: C -> S -> T -> S -> R -> C
+  relevance        : 9
+  personalization   : 9
+  pedagogy          : 8
+  completeness      : 8
+  overall_average   : 8.5
+────────────────────────────────────────────────────────────
+Entry 4  |  Student: Lily Chen  |  Pattern: C -> S -> T -> S -> R -> C
+  relevance        : 9
+  personalization   : 10
+  pedagogy          : 8
+  completeness      : 9
+  overall_average   : 9.0
+────────────────────────────────────────────────────────────
+Entry 5  |  Student: Alex Chen  |  Pattern: C -> S -> T -> S -> R -> C
+  relevance        : 9
+  personalization   : 9
+  pedagogy          : 8
+  completeness      : 8.5
+  overall_average   : 8.625
+────────────────────────────────────────────────────────────
+Entry 6  |  Student: Liam Chen  |  Pattern: C -> S -> R -> C
+  relevance        : 9
+  personalization   : 9
+  pedagogy          : 8
+  completeness      : 7
+  overall_average   : 8.25
+────────────────────────────────────────────────────────────
+Entry 7  |  Student: Alex Li  |  Pattern: C -> T -> S -> R -> C
+  relevance        : 9
+  personalization   : 9
+  pedagogy          : 8
+  completeness      : 9
+  overall_average   : 8.75
+────────────────────────────────────────────────────────────
+Entry 8  |  Student: Unknown  |  Pattern: C -> S -> R -> C
+  relevance        : 9
+  personalization   : 9
+  pedagogy          : 8
+  completeness      : 8
+  overall_average   : 8.5
+────────────────────────────────────────────────────────────
+Entry 9  |  Student: Alex Chen  |  Pattern: C -> T -> S -> R -> C
+  relevance        : 9
+  personalization   : 9
+  pedagogy          : 8
+  completeness      : 8
+  overall_average   : 8.5
+────────────────────────────────────────────────────────────
+Entry 10  |  Student: Alex Chen  |  Pattern: C -> T -> S -> R -> C
+  relevance        : 9
+  personalization   : 9
+  pedagogy          : 8
+  completeness      : 7
+  overall_average   : 8.25
+────────────────────────────────────────────────────────────
+Entry 11  |  Student: Unknown  |  Pattern: C -> S -> T -> S -> R -> C
+  relevance        : 9
+  personalization   : 9
+  pedagogy          : 8
+  completeness      : 8
+  overall_average   : 8.5
+────────────────────────────────────────────────────────────
+Entry 12  |  Student: Alex Chen  |  Pattern: C -> S -> T -> S -> R -> C
+  relevance        : 9
+  personalization   : 9
+  pedagogy          : 8
+  completeness      : 9
+  overall_average   : 8.75
+────────────────────────────────────────────────────────────
+Entry 13  |  Student: Alex Johnson  |  Pattern: C -> T -> S -> R -> C
+  relevance        : 9
+  personalization   : 9
+  pedagogy          : 8
+  completeness      : 8
+  overall_average   : 8.5
+
+════════════════════════════════════════════════════════════
+  EVALUATION SUMMARY
+════════════════════════════════════════════════════════════
+  Metric                   Mean   Min   Max    N
+  ──────────────────────────────────────────────
+  relevance                8.93   8.0   9.0   14
+  personalization          9.07   9.0  10.0   14
+  pedagogy                 7.93   7.0   8.0   14
+  completeness             7.96   6.0   9.0   14
+  overall_average          8.47   7.5   9.0   14
+
+  Total entries     : 14
+  Successful evals  : 14
+  Results saved to  : diag_with_4agent_score.json

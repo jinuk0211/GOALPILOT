@@ -1,0 +1,42 @@
+
+
+
+# Generate 10 sessions
+
+python generate_diag_input_tsrc.py --input PLS.jsonl --output output.json --models gpt-4o-mini --max-iterations 2 --temperature 0.5
+python generate_diag_input_tsrc_fixed.py --input PLS.jsonl --output output.json --models gpt-4o-mini --max-iterations 2 --temperature 0.5
+python generate_diag_input_flow_fixed.py --input PLS.jsonl --output clean_dialogues_with_flow.json --models gpt-4o-mini --max-iterations 4
+python generate_diag_input_flow_4agent.py --input PLS.jsonl --output diag_with_4agent.json
+python generate_direct_inference.py --input PLS.jsonl --output direct_results.json
+python generate_direct_inference.py en
+python evaluate_4agents_claude.py --input diag_with_4agent.json --model gpt-4o-mini
+python evaluate_4agent_claude_direct_inference_prompt.py --input diag_with_4agent.json --output diag_with_4agent_score.json
+
+# Output files:
+# ./data/dialogue_sessions_en_YYYYMMDD.jsonl  (raw sessions)
+# ./data/tgma_data_en_YYYYMMDD.json           (T-GMA format)
+
+#-----------
+# Set API keys
+export OPENAI_API_KEY="your-key"
+export OPENROUTER_API_KEY="your-key"  # For LLM-as-Judge
+
+# Generate dialogues from OpenLearnLM benchmark
+python -m openlearnlm_dialogues --input questions_test.jsonl --output dialogues.jsonl --limit 100 --extract-tgma
+python -m openlearnlm_dialogues_FIXED --input questions_test.jsonl --output dialogues_fixed.jsonl --limit 100 --extract-tgma
+
+# Output includes:
+# - dialogues.jsonl: Full session data with evaluations
+# - dialogues_tgma.json: T-GMA format (dialogue_logs + benchmark_scores)
+
+#-----------
+# New mode: process input JSON → generate model responses
+python generate_dialogues.py --input data.json --output results.json --models gpt-4o qwen2.5-14b-instruct
+
+# Legacy mode still works (no --input flag)
+python generate_dialogues.py --lang en --sessions 2
+
+#--------eval
+python generate_direct_inference.py --input diag_with_4agent.json --eval-model gpt-4o-mini
+python evaluate_generate_direct.py 
+python evaluate_4agents.py --input diag_with_4agent.json 
